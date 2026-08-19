@@ -17,6 +17,7 @@ module Sessions
         manual = %w[manual_candidate manual_assessor]
         if manual.include?(reason.to_s) && @session.end_reason == 'error'
           @session.update_column(:end_reason, reason.to_s)
+          publish_status_update
         end
         return @session
       end
